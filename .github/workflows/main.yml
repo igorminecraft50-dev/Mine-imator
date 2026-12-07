@@ -11,23 +11,19 @@ jobs:
       - name: Скачивание исходного кода
         uses: actions/checkout@v4
 
-      - name: Установка сборщика Ninja
-        run: sudo apt-get update && sudo apt-get install -y ninja-build
-
-      - name: Установка Qt для Android
+      - name: Установка Qt и Android NDK
         uses: jurplel/install-qt-action@v4
         with:
           version: '6.5.3'
           target: 'android'
           arch: 'android_arm64_v8a'
+          setup-android: true
+          tools-only: false
 
       - name: Попытка сборки проекта (CMake)
-        env:
-          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
-          ANDROID_NDK_ROOT: /usr/local/lib/android/sdk/ndk/26.1.10909125
         run: |
           mkdir build
           cd build
-          qt-cmake -G Ninja ../CppProject -DANDROID_ABI=arm64-v8a -DANDROID_SDK_ROOT=$ANDROID_SDK_ROOT -DANDROID_NDK=$ANDROID_NDK_ROOT
+          qt-cmake ../CppProject -DANDROID_ABI=arm64-v8a
           cmake --build .
           
