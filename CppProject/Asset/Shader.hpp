@@ -6,7 +6,7 @@
 
 #if API_OPENGL
 #include <QOpenGLShaderProgram>
-#include <QOpenGLFunctions_4_3_Core>
+#include <QOpenGLExtraFunctions>
 #endif
 #include <QVector4D>
 
