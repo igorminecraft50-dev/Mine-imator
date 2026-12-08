@@ -20,6 +20,11 @@ jobs:
           setup-android: true
           tools-only: false
 
+      - name: Генерация файлов скриптов (cppgen)
+        run: |
+          chmod +x Setup.sh
+          ./Setup.sh cppgen
+
       - name: Попытка сборки проекта (CMake)
         run: |
           mkdir build
