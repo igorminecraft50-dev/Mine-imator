@@ -7,6 +7,7 @@
 #if API_OPENGL
 #include <QOpenGLShaderProgram>
 #include <QOpenGLExtraFunctions>
+#define GL_INVALID_INDEX 0xFFFFFFFFu
 #endif
 #include <QVector4D>
 
